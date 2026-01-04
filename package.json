@@ -1,0 +1,35 @@
+{
+  "name": "Automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js ./adapter/extent_adapter.js",
+  "scripts": {
+    "test:all": "set NODE_ENV=production && npx cucumber-js CES.Test/features --require cucumber.js --require CES.Test/setup/hooks.js --require CES.Test/step-definitions/**/*.js -f json:cucumber_report.json --format cucumber-js-extent:spark.html",
+    "test:tags": "set NODE_ENV=production && npx cucumber-js CES.Test/features --require cucumber.js --require CES.Test/setup/hooks.js --require CES.Test/step-definitions/**/*.js --tags",
+    "test1": "cucumber-js CES.Test/features test1",
+    "report": "node reporter.js",
+    "test:npx": "set NODE_ENV=production && npx cucumber-js CES.Test/features --require cucumber.js --require CES.Test/setup/hooks.js --require CES.Test/step-definitions/login-step.js -f json:cucumber_report.json --format cucumber-js-extent:spark.html --tags @Login_TC_01"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.47.0",
+    "ansi-to-html": "^0.7.2",
+    "chai": "^4.3.7",
+    "dayjs": "^1.11.8",
+    "dotenv": "^16.4.7",
+    "humanize-duration": "^3.28.0",
+    "merge-json": "^0.1.0-b.3",
+    "nunjucks": "^3.2.4",
+    "playwright": "^1.57.0",
+    "prettier": "^2.8.4",
+    "puppeteer": "^23.5.1",
+    "xml-formatter": "^3.4.1"
+  },
+  "devDependencies": {
+    "cucumber-html-reporter": "^6.0.0",
+    "cucumber-js-extent": "^0.1.0"
+  }
+}
